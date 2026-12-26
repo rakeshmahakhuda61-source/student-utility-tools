@@ -2,10 +2,114 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Utility Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 35px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: center;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+        }
+        .calc-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        button {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(to right, #ff512f, #dd2476);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.03);
+        }
+        #result {
+            margin-top: 18px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffe259;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 50px;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Student Utility Tools</h1>
-    <p>A lightweight open-source collection of daily productivity scripts and calculators for students.</p>
+    <div class="card">
+        <h1>✨ Student Utility Hub</h1>
+        <p>Open-source daily productivity & grade calculator built for students.</p>
+        
+        <div class="calc-box">
+            <input type="number" id="obtained" placeholder="Obtained Marks (e.g. 425)">
+            <input type="number" id="total" placeholder="Total Marks (e.g. 500)">
+            <button onclick="calculate()">Calculate Percentage</button>
+        </div>
+
+        <div id="result"></div>
+        <div class="badge">🚀 Open Source Project</div>
+    </div>
+
+    <script>
+        function calculate() {
+            const obt = parseFloat(document.getElementById('obtained').value);
+            const tot = parseFloat(document.getElementById('total').value);
+            const res = document.getElementById('result');
+
+            if (!obt || !tot || tot <= 0) {
+                res.innerText = "⚠️ Please enter valid marks!";
+                return;
+            }
+            const percentage = ((obt / tot) * 100).toFixed(2);
+            res.innerText = `🎉 Score: ${percentage}%`;
+        }
+    </script>
 </body>
 </html>
